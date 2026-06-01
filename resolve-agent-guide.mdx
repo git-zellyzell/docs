@@ -1,0 +1,318 @@
+# Starling Resolve — Agent Guide
+
+**Last updated:** 2026-05-30  
+**Surface:** Resolve (resolve.starlingops.com)  
+**Audience:** Support agents
+
+---
+
+## Overview
+
+Resolve is Starling's ticket surface. Use it to manage inbound support tickets, communicate with customers, collaborate with teammates, and let Starling's AI assist with replies and insights.
+
+---
+
+## Logging in
+
+1. Navigate to **https://resolve.starlingops.com**
+2. Enter your organization slug and credentials
+3. You'll land in the Resolve ticket queue
+
+Your org slug is provided by your admin. If you haven't completed account setup yet, check your email for a setup link.
+
+---
+
+## The Resolve layout
+
+Resolve is divided into four panels from left to right:
+
+| Panel | Purpose |
+|---|---|
+| Starling Assist | AI insights, KB articles, suggested replies |
+| Queue | Your ticket list and filters |
+| Ticket | The selected ticket and composer |
+| Customer | Customer profile and ticket history |
+
+---
+
+## The ticket queue
+
+The Queue panel shows all tickets visible to you, organized into sections:
+
+| Section | Contains |
+|---|---|
+| Pinned | Tickets you've pinned for quick access |
+| Search results | Results from the search bar |
+| Assigned to me | Tickets currently assigned to you |
+| Unassigned | Open tickets not yet claimed |
+| Assigned to others | Tickets assigned to teammates |
+
+Click any ticket to open it in the Ticket panel.
+
+---
+
+## Filtering the queue
+
+Click the filter icon in the Queue header to open the filter panel.
+
+### Available filters
+
+| Filter | Options |
+|---|---|
+| Status | All statuses, Open, Pending, Starling Waiting, Resolved, Closed |
+| Priority | All priorities, Low, Normal, High, Urgent |
+| Department | All depts, Unassigned, or a specific department |
+| Customer | Filter by customer ID |
+| SLA Breached | Show only SLA-breached tickets |
+| Snoozed | Show only snoozed tickets |
+
+Filters combine with AND logic — all active filters must match.
+
+### Saving views
+
+Set your filters, then click **Save view** in the filter footer. Name the view and click **Save**. Saved views appear under **Saved views** in the Queue panel and can be reapplied in one click.
+
+Click **Clear all** to reset all active filters.
+
+---
+
+## Working a ticket
+
+### Ticket status
+
+Change a ticket's status using the **Status** chip in the ticket header.
+
+| Status | Meaning |
+|---|---|
+| Open | Active, needs attention |
+| Pending | Waiting on something internal |
+| Starling Waiting | Waiting for Starling AI to process |
+| Resolved | Issue resolved, awaiting confirmation |
+| Closed | Fully closed |
+
+### Ticket priority
+
+Change priority using the **Priority** chip. Options: Low, Normal, High, Urgent.
+
+### Claiming a ticket
+
+Click the **Claim ticket** button (person+ icon) in the ticket header to assign the ticket to yourself.
+
+### Transferring a ticket
+
+Click **Transfer ticket** to move a ticket to another agent or department.
+
+- **By email** — enter the agent's email address
+- **By department** — select a department and Starling routes to an available agent
+
+### Closing a ticket
+
+Click **Close ticket** to close the ticket. This triggers a CSAT survey to the customer if your admin has CSAT enabled.
+
+### Navigating between tickets
+
+Use the **Previous ticket** and **Next ticket** buttons (↑ ↓) in the ticket header to move through your queue without returning to the list.
+
+Keyboard shortcuts: **J** (next) and **K** (previous).
+
+---
+
+## The composer
+
+The composer lives at the bottom of the Ticket panel.
+
+### Reply vs note mode
+
+Toggle between modes using the icon button on the left of the composer:
+
+| Mode | Purpose | Visible to |
+|---|---|---|
+| Internal note (pencil icon) | Private team notes | Agents only |
+| Reply to customer (envelope icon) | Outbound reply | Customer |
+
+Keyboard shortcuts: **R** (reply mode), **N** (note mode).
+
+### Writing a reply
+
+1. Switch to reply mode (envelope icon)
+2. Type your reply in the composer
+3. Click the send button or press **Ctrl+Enter**
+
+### Writing an internal note
+
+1. Switch to note mode (pencil icon)
+2. Type your note
+3. Send — the customer will not see this message
+
+### Using macros
+
+Macros are pre-written reply templates created by your admin.
+
+**To apply a macro:**
+1. Type **#** or **/** in the composer
+2. Search by macro title
+3. Click or press Enter to insert
+
+The macro body is inserted at the cursor position. Variables like `{{contact.name}}` are filled in automatically.
+
+**Macro actions:** Some macros include workflow actions (set status, assign, etc.) that execute when you send the reply. These appear as tags above the composer. Click ✕ on any tag to remove an action before sending.
+
+### Attaching files
+
+Click the **paperclip icon** to attach files. Supported formats: PDF, PNG, JPG, GIF, WEBP, TXT, Word, and Excel files.
+
+---
+
+## Starling Assist
+
+The Starling Assist panel on the left surfaces AI-powered insights for the selected ticket.
+
+### Starling Thinks
+
+Starling analyzes the ticket and shows:
+
+- **Sentiment** — the customer's emotional tone (Positive, Neutral, Negative, Frustrated)
+- **Summary** — a one-paragraph summary of the issue
+
+Click **Rescan** (refresh icon in the Starling Assist header) to re-run analysis on the current ticket.
+
+### Related Articles
+
+KB articles relevant to this ticket, ranked by relevance. Click an article to expand it — each article shows:
+
+- **Purpose** — what the article covers
+- **Discovery Questions** — questions to ask the customer
+- **Resolution Steps** — step-by-step fix
+- **Compliance Notes** — any policy or compliance guidance
+
+### Suggested Reply
+
+When Starling has enough context and KB coverage, it drafts a suggested reply grounded in your knowledge base.
+
+- Click **Apply to Draft** to copy the suggestion to the composer
+- Click **Dismiss** to discard it
+- The suggestion shows a confidence score — higher scores indicate Starling is more certain the reply is accurate
+
+### Suggested Knowledge and Related Suggestions
+
+Additional KB articles and related ticket patterns that may be relevant to the issue.
+
+### Search Knowledge Base
+
+Search your org's KB manually by keyword from within the panel.
+
+---
+
+## Snoozing tickets
+
+Snooze a ticket to temporarily remove it from your active queue and return it later.
+
+1. Click the **Snooze** chip in the ticket header
+2. Choose a preset:
+   - 1 hour
+   - Tomorrow 9 am
+   - In 3 days
+   - Next week
+3. Click **Confirm**
+
+The ticket leaves your active queue until the snooze time passes. Snoozed tickets show a clock icon in the queue and can be filtered using the **Snoozed** filter.
+
+To unsnooze early, open the ticket and click **Unsnooze**.
+
+Keyboard shortcut: **S** to open the snooze panel.
+
+---
+
+## Collaborators
+
+Add collaborators to bring teammates into a ticket without transferring it.
+
+**To add a collaborator:**
+
+Option 1 — Manual add:
+1. Click **Collaborators** in the ticket header
+2. Enter an agent's ID or email
+3. Click **Confirm**
+
+Option 2 — Department routing:
+1. Click **Request collaborator**
+2. Select a department
+3. Starling routes the request to an available agent in that department
+
+Option 3 — @mention in notes:
+1. Switch to note mode
+2. Type **@** followed by a teammate's name
+3. Select them from the dropdown
+4. If they're not yet a collaborator, a prompt appears: **"Add [Name] as a collaborator?"**
+5. Click **Yes** to add them
+
+Collaborators receive notifications and can view and reply to the ticket.
+
+---
+
+## Keyboard shortcuts
+
+Press **?** at any time to open the shortcuts overlay.
+
+| Key | Action |
+|---|---|
+| J | Next ticket |
+| K | Previous ticket |
+| R | Switch to reply mode |
+| N | Switch to note mode |
+| S | Open snooze panel |
+| # or / | Search macros |
+| Ctrl+Enter | Send message |
+| Esc | Close panel / blur composer |
+| ? | Show this shortcuts list |
+
+**Note:** Shortcuts are disabled while typing in the composer. Press **Esc** to exit the composer and re-enable shortcuts.
+
+---
+
+## The customer panel
+
+The Customer panel on the right shows information about the customer associated with the selected ticket.
+
+| Tab | Shows |
+|---|---|
+| Overview | Customer details, notes |
+| Tickets | All tickets from this customer |
+| Chats | Live chat history |
+
+Use the **Notes** field to add internal notes about the customer that persist across all their tickets.
+
+---
+
+## Tips for getting started
+
+**Start with "Assigned to me"**  
+Focus on your assigned tickets before picking up unassigned ones.
+
+**Use macros for common replies**  
+Ask your admin what macros are available. They save significant time on repetitive responses.
+
+**Check Starling Assist before replying**  
+The suggested reply and related articles often have exactly what you need. Apply to Draft, review, and send — faster than writing from scratch.
+
+**Use internal notes for context**  
+Leave notes on tickets when you need to hand off to a teammate or document something for later.
+
+**Snooze instead of losing**  
+If a ticket is waiting on a customer response, snooze it rather than leaving it in your active queue. Your queue stays cleaner and you won't lose track.
+
+---
+
+## Getting help
+
+If something isn't working:
+
+- **Can't log in** — confirm you completed setup via the emailed link and are using the correct org slug
+- **Tickets not updating** — check your internet connection; a reconnection banner appears if Starling loses its real-time connection
+- **Starling Assist not loading** — click the Rescan button in the Starling Assist header
+
+Contact your admin or reach out to support@starlingops.com.
+
+---
+
+*Starling Resolve Agent Guide — v1.0 — 2026-05-30*

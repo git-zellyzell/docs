@@ -1,0 +1,479 @@
+# Starling Admin Setup Guide
+
+**Last updated:** 2026-05-30  
+**Surface:** Command (command.starlingops.com)  
+**Audience:** Organization admins and SYS_ADMINs
+
+---
+
+## Overview
+
+Command is Starling's admin surface. Use it to configure your organization, manage agents, set up email routing, build automation rules, maintain your knowledge base, and monitor performance.
+
+This guide walks through the complete setup sequence for a new organization.
+
+---
+
+## Setup checklist
+
+Complete these steps in order for a fully working Starling setup:
+
+- [ ] 1. Complete account setup via email link
+- [ ] 2. Configure General settings (org name, auto-routing, CSAT)
+- [ ] 3. Set up email channel (forwarding address + provider)
+- [ ] 4. Invite agents
+- [ ] 5. Configure AI & Automation settings
+- [ ] 6. Set SLA targets (optional)
+- [ ] 7. Create macros
+- [ ] 8. Build automation rules
+- [ ] 9. Seed your knowledge base
+- [ ] 10. Configure spam policy (optional)
+
+---
+
+## 1. Accessing Command
+
+Navigate to:  
+**https://command.starlingops.com**
+
+Enter your organization slug and credentials. Your slug was set when you created your organization — it appears in Settings → General → Organization Slug.
+
+---
+
+## 2. General settings
+
+**Settings → General**
+
+### Workspace
+
+| Field | Description |
+|---|---|
+| Organization Name | Your org's display name shown to agents |
+| Organization Slug | Used at login. Read-only after creation |
+| Portal URL | Share this with customers for the self-service portal |
+| Support Email | Your customer-facing inbox (e.g. support@yourcompany.com). This is metadata only — see Email setup below for routing |
+
+### Routing
+
+**Ticket Auto-Routing** — when enabled, newly created unowned tickets are automatically assigned to an eligible Resolve agent. Enable this once you have agents clocked in and available.
+
+### Feedback
+
+**CSAT surveys** — when enabled, Starling automatically sends a satisfaction survey after each ticket is resolved. Responses appear in Reporting and on each ticket.
+
+---
+
+## 3. Email channel setup
+
+**Settings → Email**
+
+This is the most important setup step. Starling receives inbound customer emails via a forwarding address — you configure your email provider to forward your support inbox to Starling.
+
+### Step 1 — Find your forwarding address
+
+1. Go to **Settings → Email**
+2. Your **Starling Forwarding Address** is shown in the Inbound address section
+3. Copy it using the Copy button — it looks like:  
+   `your-org-a1b2c3d4@inbound.hermessupport.com`
+
+Keep this address handy — you'll paste it into your email provider in the next step.
+
+### Step 2 — Set your public support email
+
+In the same panel, enter your customer-facing email address in the **Public Support Email** field (e.g. `support@yourcompany.com`).
+
+This is the address your customers email. Starling does not send from this address — it receives forwarded copies of inbound emails.
+
+Click **Save**.
+
+### Step 3 — Configure your email provider
+
+Set up forwarding from your support inbox to your Starling forwarding address. Instructions vary by provider.
+
+---
+
+#### Google Workspace (Gmail)
+
+Use Google Workspace's routing rules to forward inbound mail from your support address to Starling.
+
+**Option A — Gmail forwarding (simple, single inbox)**
+
+Use this if your support address is a single Gmail inbox (e.g. support@yourcompany.com):
+
+1. Sign in to **Gmail** as the support inbox user
+2. Go to **Settings** (gear icon) → **See all settings**
+3. Click the **Forwarding and POP/IMAP** tab
+4. Click **Add a forwarding address**
+5. Enter your Starling forwarding address and click **Next**
+6. Google will send a confirmation code to the Starling address — click **Send test email** in Starling's Email settings panel to trigger a test, then check Command → Tickets for the confirmation email
+7. Enter the confirmation code in Gmail and click **Verify**
+8. Select **Forward a copy of incoming mail to** your Starling address
+9. Choose whether to keep a copy in Gmail (recommended: **Keep Gmail's copy in the Inbox**)
+10. Click **Save Changes**
+
+📎 [Gmail forwarding setup — Google support](https://support.google.com/mail/answer/10957)
+
+---
+
+**Option B — Google Workspace Admin routing (recommended for teams)**
+
+Use this if you want to route mail at the domain or group level without signing into individual inboxes. Requires Google Workspace Admin access.
+
+1. Sign in to the [Google Admin console](https://admin.google.com)
+2. Go to **Apps → Google Workspace → Gmail → Routing**
+3. In the **Routing** section, click **Configure** or **Add another rule**
+4. Set the rule to apply to **Inbound** messages
+5. Under **Also deliver to**, add your Starling forwarding address
+6. Optionally filter to only route mail sent to your support address (e.g. support@yourcompany.com) using the **Envelope filter** option
+7. Click **Save**
+
+📎 [Google Workspace email routing — Google support](https://support.google.com/a/answer/2685650)
+
+---
+
+**Option C — Google Groups (support alias)**
+
+Use this if your support address is a Google Group (e.g. support@yourcompany.com is a group, not a mailbox):
+
+1. Go to [groups.google.com](https://groups.google.com) and open your support group
+2. Click **Group settings** → **Email options** (or go to the Google Admin console → **Directory → Groups** → select your group)
+3. Add your Starling forwarding address as a **group member** with the **Member** role
+4. All emails sent to the group will now be delivered to Starling as well
+
+📎 [Add members to a Google Group — Google support](https://support.google.com/groups/answer/2464926)
+
+---
+
+### Step 4 — Send a test email
+
+1. In **Settings → Email**, click **Send test email**
+2. Send a real email to your support address from an external inbox
+3. Within a minute it should appear in **Resolve** as a new ticket
+
+If the ticket doesn't appear, check that forwarding is active and the forwarding address was copied correctly.
+
+---
+
+## 4. Inviting agents
+
+**Agents → Invite agents**
+
+Click the **Invite agents** button in the top right of the Agents view.
+
+### Fields
+
+| Field | Description |
+|---|---|
+| Email addresses | One or more emails, comma-separated |
+| Surface access | Which surfaces the agent can access |
+| Role | Permission level |
+| Max concurrent chats | Desk only — defaults to 3 |
+
+### Surface access options
+
+| Option | Access |
+|---|---|
+| Command only | Admin access, no Resolve or Desk |
+| Desk | Live chat only |
+| Resolve | Ticket queue only |
+| Desk + Resolve | Both agent surfaces |
+
+### Roles
+
+| Role | Description |
+|---|---|
+| AGENT | Standard agent — works tickets and chats |
+| READ_ONLY | Can view but not act |
+| ADMIN | Full access including Command settings |
+| SYS_ADMIN | Owner-level access |
+
+Agents receive an email with a setup link to create their password. They set their own display name during setup.
+
+**Bulk invite:** Enter multiple email addresses separated by commas. Starling sends each agent their own invite. Emails already in the system are skipped and flagged in the results.
+
+---
+
+## 5. AI & Automation settings
+
+**Settings → AI & Automation**
+
+These settings control how Starling's AI handles inbound tickets.
+
+### Automation card
+
+**Macro Reply Mode**
+
+Controls whether automation rules that use macros can auto-send replies.
+
+| Option | Behavior |
+|---|---|
+| Disabled | Rules run but replies are not sent automatically |
+| Auto Send | Rules can send macro replies without agent review |
+
+### AI replies card
+
+**AI Reply Mode**
+
+Controls Starling's AI auto-reply behavior.
+
+| Option | Behavior |
+|---|---|
+| Disabled | AI does not draft or send replies |
+| Auto Send | AI may auto-send when confidence clears your threshold |
+
+**AI Confidence Threshold**  
+A number between 0 and 1 (default: 0.90). The AI will only proceed with a reply if its confidence score meets or exceeds this threshold. Higher = more conservative.
+
+**Require human review**  
+When enabled, AI-drafted replies wait in **Automation → AI Drafts** for an agent to approve before sending.
+
+**Recommended starting configuration:**
+- Macro Reply Mode: **Disabled** (enable once rules are validated)
+- AI Reply Mode: **Disabled** (enable after KB is populated)
+- Require human review: **On** (always recommended during initial setup)
+
+---
+
+## 6. SLA targets
+
+**Settings → SLA**
+
+SLA (Service Level Agreement) targets define response time expectations. Starling tracks breaches and surfaces them in Resolve and Reporting.
+
+### SLA policy
+
+**SLA Enabled** — turn on SLA tracking for the org.
+
+**Pause on customer wait** — when enabled, SLA timers pause while waiting for a customer reply.
+
+### Response targets
+
+| Target | Description |
+|---|---|
+| First response | Time from ticket creation to first agent reply |
+| Next response | Time between subsequent exchanges |
+| Resolution | Time from creation to ticket close |
+
+All targets are set in minutes. Common starting points:
+- First response: **480** (8 hours / 1 business day)
+- Next response: **1440** (24 hours)
+- Resolution: **4320** (72 hours / 3 business days)
+
+---
+
+## 7. Macros
+
+**Macros**
+
+Macros are saved reply templates. Agents apply them in Resolve to insert pre-written responses. Org macros are available to all agents; personal macros are agent-specific.
+
+### Creating a macro
+
+1. Click **New org macro**
+2. Enter a title (agents search by this)
+3. Write the body — use `{{variables}}` for dynamic content:
+
+| Variable | Inserts |
+|---|---|
+| `{{ticket.id}}` | Ticket ID |
+| `{{ticket.subject}}` | Ticket subject |
+| `{{ticket.status}}` | Current status |
+| `{{contact.name}}` | Customer name |
+| `{{contact.email}}` | Customer email |
+| `{{agent.name}}` | Agent's display name |
+
+Type `{{` in the body to open the variable picker.
+
+### Macro actions
+
+Macros can include workflow actions that execute automatically when an agent sends the macro:
+
+| Action | Effect |
+|---|---|
+| Set status | Changes ticket status on send |
+| Set priority | Changes ticket priority on send |
+| Assign to me | Assigns ticket to the applying agent |
+| Assign to department | Routes ticket to a department |
+
+Actions appear as tags in the Resolve composer. Agents can remove individual actions before sending.
+
+---
+
+## 8. Automation rules
+
+**Automation → Rules**
+
+Rules trigger on inbound email tickets and execute actions automatically. All conditions in a rule must match (AND logic).
+
+### Creating a rule
+
+1. Click **New rule**
+2. Name the rule
+3. Toggle **Enabled** on
+4. Add one or more **Conditions**:
+
+| Condition | Matches when |
+|---|---|
+| Subject or body contains | Email contains specified keywords |
+| Sender email is | From a specific email address |
+| Sender domain is | From a specific domain |
+
+5. Set **Match mode** — ANY keyword or ALL keywords
+6. Add one or more **Actions**:
+
+| Action | Effect |
+|---|---|
+| Send auto-reply | Sends a macro as an automatic reply |
+| Set status | Sets ticket status |
+| Set priority | Sets ticket priority |
+| Assign to department | Routes to a department |
+
+7. Click **Save**
+
+### AI Drafts
+
+When AI Reply Mode is set to Auto Send with Require human review enabled, AI-drafted replies appear in **Automation → AI Drafts** for agent approval before sending.
+
+### History
+
+**Automation → History** shows a log of all rule executions — which tickets triggered which rules and what actions were taken.
+
+---
+
+## 9. Knowledge base
+
+**Knowledge base**
+
+Starling's KB feeds the AI — articles are retrieved when drafting replies and surfaced to agents in the Starling Assist panel. A well-maintained KB directly improves AI reply quality.
+
+### Adding articles
+
+**Tools tab — CSV import**  
+Import articles in bulk via CSV. Format: one article per row with columns for title, topic, category, body, and tags.
+
+**Manual creation**  
+Use the article editor to write articles directly in Command.
+
+### AI-assisted maintenance
+
+**Maintenance tab**
+
+Starling analyzes resolved tickets and clusters similar conversations. When it detects a pattern — multiple tickets about the same issue — it proposes a new KB article.
+
+1. Set a date range and source scope
+2. Click **Start run**
+3. Review proposals — each shows the number of source tickets, consistency score, and evidence score
+4. Click **Approve** to create a draft article, or **Archive** to dismiss
+
+Approved articles generate embeddings automatically and become searchable in Resolve immediately.
+
+**Run the maintenance pipeline after your first 50–100 resolved tickets** to start building KB coverage from real conversations.
+
+---
+
+## 10. Spam policy
+
+**Settings → Spam**
+
+Define rules to allow or block inbound email senders before they create tickets.
+
+### Adding a rule
+
+| Field | Options |
+|---|---|
+| Policy Type | Allow / Block |
+| Match Scope | Sender Email / Sender Domain |
+| Value | The email or domain to match |
+| Note | Internal description |
+
+**Allow rules** — bypass spam filtering for trusted senders.  
+**Block rules** — reject tickets from specific senders or domains.
+
+---
+
+## 11. Branding
+
+**Settings → Branding**
+
+Set your organization's logo and brand color. These appear on the customer portal and outbound emails.
+
+---
+
+## 12. Webhooks and API keys
+
+**Settings → Webhooks**  
+Register external endpoints to receive real-time events when tickets are created, updated, or closed.
+
+**Settings → API Keys**  
+Generate API keys for external integrations. Two scopes are available:
+
+| Scope | Access |
+|---|---|
+| External API | Full ticket read/write via REST |
+| KB Ingestion | Write articles to the knowledge base |
+
+---
+
+## 13. Slack integration
+
+**Settings → Slack**
+
+Connect Starling to your Slack workspace to receive notifications when tickets are assigned or updated.
+
+1. Click **Connect Slack**
+2. Authorize the Starling app in your Slack workspace
+3. Select a notification channel
+4. Click **Save**
+
+---
+
+## 14. Reporting
+
+**Reporting**
+
+The Reporting view shows performance metrics across a configurable date range:
+
+- Ticket volume and resolution trends
+- SLA compliance rates
+- CSAT scores and sentiment
+- Per-agent metrics
+- Backlog heatmap by hour and day
+
+Use the date range selector to compare periods. Export data to CSV for external analysis.
+
+---
+
+## 15. Audit log
+
+**Settings → Audit Log**
+
+All admin actions are logged — agent invites, settings changes, API key creation, and more. Filter by date range to review activity.
+
+---
+
+## Recommended first-day setup order
+
+1. **Set up email** — nothing works until tickets can come in
+2. **Invite at least one agent** — so you can test the full flow
+3. **Create 3–5 macros** — common responses your team sends daily
+4. **Write 5–10 KB articles** — your most frequently asked questions
+5. **Set AI to Disabled / Require human review** — validate the pipeline before enabling auto-send
+6. **Send a test email** — confirm end-to-end flow works
+7. **Enable auto-routing** — once an agent is available in Resolve
+
+---
+
+## Getting help
+
+If something isn't working, check these first:
+
+- **Tickets not appearing** — verify email forwarding is active and the forwarding address is correct
+- **AI not drafting replies** — confirm AI Reply Mode is not Disabled and the KB has articles
+- **Agents can't log in** — confirm they completed setup via the emailed link and are using the correct org slug
+- **Auto-routing not working** — confirm Ticket Auto-Routing is enabled and at least one agent is clocked in on Resolve
+
+For additional support contact support@starlingops.com.
+
+---
+
+*Starling Admin Setup Guide — v2.0 — 2026-05-30*
